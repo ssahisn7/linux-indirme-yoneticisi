@@ -1,0 +1,312 @@
+{
+  "extName": {
+    "message": "Linux Download Manager"
+  },
+  "extDesc": {
+    "message": "Tarayıcı indirmelerini Linux Download Manager uygulamasına yönlendirir ve sayfalardaki videoları yakalar."
+  },
+  "menuDownloadLink": {
+    "message": "Linux Download Manager ile indir"
+  },
+  "menuPageVideo": {
+    "message": "Sayfanın videosunu indir (yt-dlp)"
+  },
+  "notifSentTitle": {
+    "message": "İndirme uygulamaya devredildi"
+  },
+  "notifVideoTitle": {
+    "message": "Video indirmesi sürüyor"
+  },
+  "notifOfflineTitle": {
+    "message": "Linux Download Manager çalışmıyor"
+  },
+  "notifOfflineBody": {
+    "message": "Uygulamayı başlatıp bir kez daha deneyin."
+  },
+  "popupConnecting": {
+    "message": "Uygulama aranıyor…"
+  },
+  "popupConnected": {
+    "message": "Uygulama bağlı · v$VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupActive": {
+    "message": "$COUNT$ indirme sürüyor",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupOffline": {
+    "message": "Uygulama açık değil"
+  },
+  "popupOfflineBox": {
+    "message": "Uygulama çalışmıyor. Linux Download Manager uygulamasını açın."
+  },
+  "popupLaunch": {
+    "message": "Uygulamayı başlat"
+  },
+  "popupIntercept": {
+    "message": "İndirmeleri uygulamaya devret"
+  },
+  "popupSniff": {
+    "message": "Web sayfalarındaki videoları bul"
+  },
+  "popupPageVideo": {
+    "message": "Sayfanın videosunu indir (yt-dlp)"
+  },
+  "popupPageLink": {
+    "message": "Sayfa adresini dosya olarak kaydet"
+  },
+  "popupMediaTitle": {
+    "message": "Bu sayfadaki medya"
+  },
+  "popupNoMedia": {
+    "message": "Bu sekmede henüz bir şey bulunmadı. Bir video oynatın, burada görünür."
+  },
+  "popupSettings": {
+    "message": "Ayarlar"
+  },
+  "popupPort": {
+    "message": "Köprü portu"
+  },
+  "popupMinSize": {
+    "message": "Yalnız şundan büyük dosyaları al (MB, 0 = tüm dosyalar)"
+  },
+  "popupDownload": {
+    "message": "İndir"
+  },
+  "popupSent": {
+    "message": "Gönderildi"
+  },
+  "popupError": {
+    "message": "Hata"
+  },
+  "popupSending": {
+    "message": "Uygulamaya gönderiliyor…"
+  },
+  "popupStarted": {
+    "message": "Video indirmesi başladı ✓"
+  },
+  "popupFailed": {
+    "message": "Gönderme başarısız"
+  },
+  "kindHls": {
+    "message": "HLS listesi"
+  },
+  "kindDash": {
+    "message": "DASH listesi"
+  },
+  "kindMedia": {
+    "message": "medya"
+  },
+  "kindSubtitle": {
+    "message": "Altyazı"
+  },
+  "popupDownloadsTitle": {
+    "message": "İndirmeler"
+  },
+  "popupNoDownloads": {
+    "message": "Şu an inen bir şey yok. Yeni indirmelerin ilerlemesi burada ve araç çubuğu simgesinde görünür."
+  },
+  "stateQueued": {
+    "message": "Sırada"
+  },
+  "statePaused": {
+    "message": "Duraklatıldı"
+  },
+  "stateProbing": {
+    "message": "Hazırlanıyor…"
+  },
+  "stateCompleted": {
+    "message": "Tamamlandı"
+  },
+  "stateFailed": {
+    "message": "Başarısız"
+  },
+  "stateCancelled": {
+    "message": "İptal edildi"
+  },
+  "popupPause": {
+    "message": "Duraklat"
+  },
+  "popupResume": {
+    "message": "Sürdür"
+  },
+  "popupCancel": {
+    "message": "İptal"
+  },
+  "popupRemove": {
+    "message": "Listeden çıkar"
+  },
+  "popupAutoLaunch": {
+    "message": "İndirme gelince uygulamayı başlat"
+  },
+  "menuGrab": {
+    "message": "Bu sayfadaki tüm dosyaları indir… (Linux Download Manager)"
+  },
+  "notifGrabFailTitle": {
+    "message": "Bu sayfa okunamadı"
+  },
+  "notifGrabFailBody": {
+    "message": "Sayfayı yenileyip tekrar deneyin (eklenti güncellenmeden önce açılan sayfaların yenilenmesi gerekir)."
+  },
+  "notifFallbackTitle": {
+    "message": "Tarayıcıda devam ediyor"
+  },
+  "notifFallbackBody": {
+    "message": "Bu site indirmeyi başka bir programa vermiyor; indirme tarayıcıda sürüyor."
+  },
+  "popupOpenPanel": {
+    "message": "Yan paneli aç"
+  },
+  "historyTitle": {
+    "message": "İndirme geçmişi"
+  },
+  "historyClear": {
+    "message": "Geçmişi temizle"
+  },
+  "mediaPreview": {
+    "message": "Önizle"
+  },
+  "audioLanguage": {
+    "message": "Tercih edilen ses dili"
+  },
+  "subtitleLanguages": {
+    "message": "Altyazı dilleri"
+  },
+  "trackHint": {
+    "message": "Parçalar mevcutsa yeni video indirmelerine uygulanır."
+  },
+  "siteRuleTitle": {
+    "message": "Siteye özel adlandırma"
+  },
+  "siteDomain": {
+    "message": "Alan adı"
+  },
+  "siteName": {
+    "message": "Dosya adı"
+  },
+  "siteFolder": {
+    "message": "Alt klasör"
+  },
+  "siteSave": {
+    "message": "Site kuralını kaydet"
+  },
+  "siteSaved": {
+    "message": "Kaydedildi"
+  },
+  "siteDelete": {
+    "message": "Site kuralını sil"
+  },
+  "siteVideo": {
+    "message": "Site videosu"
+  },
+  "refreshMedia": {
+    "message": "Medyayı yenile"
+  },
+  "downloadAsTitle": {
+    "message": "Farklı indir…"
+  },
+  "qualityLabel": {
+    "message": "Kalite"
+  },
+  "qualityBest": {
+    "message": "En iyi kalite"
+  },
+  "containerLabel": {
+    "message": "Biçim"
+  },
+  "containerOriginal": {
+    "message": "Özgün"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "menuActions": {
+    "message": "Diğer indirme seçenekleri"
+  },
+  "menuAudioVideo": {
+    "message": "Ses ve video indir"
+  },
+  "menuDownloadAs": {
+    "message": "Farklı indir…"
+  },
+  "menuAlwaysDownloadAs": {
+    "message": "Her zaman farklı indir…"
+  },
+  "menuAudioOnly": {
+    "message": "Ses indir"
+  },
+  "menuAlwaysAudioOnly": {
+    "message": "Bu sitede her zaman sadece ses indir"
+  },
+  "menuCopyUrl": {
+    "message": "URL’yi kopyala"
+  },
+  "menuAlwaysCopyUrl": {
+    "message": "Bu sitede her zaman URL’yi kopyala"
+  },
+  "menuSmartnaming": {
+    "message": "Akıllı adlandırma"
+  },
+  "menuDetails": {
+    "message": "Ayrıntılar / önizleme"
+  },
+  "copyFailed": {
+    "message": "Kopyalanamadı"
+  },
+  "popupCopied": {
+    "message": "URL kopyalandı"
+  },
+  "downloadEngine": {
+    "message": "İndirme yöntemi"
+  },
+  "engineDesktop": {
+    "message": "Masaüstü uygulaması"
+  },
+  "engineBrowser": {
+    "message": "Tarayıcı işçisi (WASM)"
+  },
+  "menuBrowserDownload": {
+    "message": "Tarayıcıda indir (WASM)"
+  },
+  "browserWorkerStarted": {
+    "message": "İşçi açıldı"
+  },
+  "browserWorkerTitle": {
+    "message": "Tarayıcıda medya indirme"
+  },
+  "browserWorkerHint": {
+    "message": "Tarayıcı dosyayı kaydedene kadar bu sekmeyi açık tutun. Korumalı, canlı veya büyük medya için masaüstü uygulamasını kullanın."
+  },
+  "browserWorkerMissing": {
+    "message": "İndirme görevi bulunamadı"
+  },
+  "browserWorkerDone": {
+    "message": "Tarayıcı indirmelerine kaydedildi"
+  },
+  "popupPanelUnavailable": {
+    "message": "Bu pencerede yan panel desteklenmiyor. Açılır pencereyi veya bölüm sayfasındaki indirme panelini kullanın."
+  },
+  "browserWorkerFailed": {
+    "message": "Tarayıcıda işleme başarısız"
+  },
+  "askQuestion": {
+    "message": "Bu dosya uygulamayla mı indirilsin?"
+  },
+  "askApp": {
+    "message": "Uygulamayla indir"
+  },
+  "askBrowser": {
+    "message": "Tarayıcıda indir"
+  },
+  "popupAskIntercept": {
+    "message": "Göndermeden önce sor"
+  }
+}

@@ -1,0 +1,13 @@
+build/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# yerel notlar
+CLAUDE.md
+linux-download-manager-*.txt
+
+linux-indirme-yoneticisi-*.txt

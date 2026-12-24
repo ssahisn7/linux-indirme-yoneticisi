@@ -1,0 +1,312 @@
+{
+  "extName": {
+    "message": "Linux Download Manager"
+  },
+  "extDesc": {
+    "message": "Sends browser downloads to the Linux Download Manager app and captures videos on pages."
+  },
+  "menuDownloadLink": {
+    "message": "Download with Linux Download Manager"
+  },
+  "menuPageVideo": {
+    "message": "Download this page's video (yt-dlp)"
+  },
+  "notifSentTitle": {
+    "message": "The app took the download"
+  },
+  "notifVideoTitle": {
+    "message": "Video download is running"
+  },
+  "notifOfflineTitle": {
+    "message": "Linux Download Manager is not running"
+  },
+  "notifOfflineBody": {
+    "message": "Start the app, then try once more."
+  },
+  "popupConnecting": {
+    "message": "Looking for the app…"
+  },
+  "popupConnected": {
+    "message": "App connected · v$VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupActive": {
+    "message": "$COUNT$ running",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupOffline": {
+    "message": "The app is closed"
+  },
+  "popupOfflineBox": {
+    "message": "The app is not running. Open Linux Download Manager."
+  },
+  "popupLaunch": {
+    "message": "Start the app"
+  },
+  "popupIntercept": {
+    "message": "Hand downloads over to the app"
+  },
+  "popupSniff": {
+    "message": "Find videos on web pages"
+  },
+  "popupPageVideo": {
+    "message": "Download this page's video (yt-dlp)"
+  },
+  "popupPageLink": {
+    "message": "Save the page address as a file"
+  },
+  "popupMediaTitle": {
+    "message": "Media on this page"
+  },
+  "popupNoMedia": {
+    "message": "Nothing found in this tab yet. Play a video and it shows up here."
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupPort": {
+    "message": "Bridge port"
+  },
+  "popupMinSize": {
+    "message": "Take only files bigger than (MB, 0 = every file)"
+  },
+  "popupDownload": {
+    "message": "Download"
+  },
+  "popupSent": {
+    "message": "Sent"
+  },
+  "popupError": {
+    "message": "Error"
+  },
+  "popupSending": {
+    "message": "Sending to the app…"
+  },
+  "popupStarted": {
+    "message": "Video download started ✓"
+  },
+  "popupFailed": {
+    "message": "Sending failed"
+  },
+  "kindHls": {
+    "message": "HLS playlist"
+  },
+  "kindDash": {
+    "message": "DASH manifest"
+  },
+  "kindMedia": {
+    "message": "media"
+  },
+  "kindSubtitle": {
+    "message": "Subtitle"
+  },
+  "popupDownloadsTitle": {
+    "message": "Downloads"
+  },
+  "popupNoDownloads": {
+    "message": "Nothing is downloading. New downloads show their progress here and on the toolbar icon."
+  },
+  "stateQueued": {
+    "message": "Queued"
+  },
+  "statePaused": {
+    "message": "Paused"
+  },
+  "stateProbing": {
+    "message": "Getting ready…"
+  },
+  "stateCompleted": {
+    "message": "Completed"
+  },
+  "stateFailed": {
+    "message": "Failed"
+  },
+  "stateCancelled": {
+    "message": "Cancelled"
+  },
+  "popupPause": {
+    "message": "Pause"
+  },
+  "popupResume": {
+    "message": "Resume"
+  },
+  "popupCancel": {
+    "message": "Cancel"
+  },
+  "popupRemove": {
+    "message": "Take off the list"
+  },
+  "popupAutoLaunch": {
+    "message": "Start the app when a download comes in"
+  },
+  "menuGrab": {
+    "message": "Download all files on this page… (Linux Download Manager)"
+  },
+  "notifGrabFailTitle": {
+    "message": "Could not read this page"
+  },
+  "notifGrabFailBody": {
+    "message": "Reload the page and try again (pages opened before the extension was updated need a reload)."
+  },
+  "notifFallbackTitle": {
+    "message": "Continuing in the browser"
+  },
+  "notifFallbackBody": {
+    "message": "This site does not let another program take over the download, so the browser keeps it."
+  },
+  "popupOpenPanel": {
+    "message": "Open side panel"
+  },
+  "historyTitle": {
+    "message": "Download history"
+  },
+  "historyClear": {
+    "message": "Clear history"
+  },
+  "mediaPreview": {
+    "message": "Preview"
+  },
+  "audioLanguage": {
+    "message": "Preferred audio language"
+  },
+  "subtitleLanguages": {
+    "message": "Subtitle languages"
+  },
+  "trackHint": {
+    "message": "Used for new video downloads when tracks are available."
+  },
+  "siteRuleTitle": {
+    "message": "Site naming rule"
+  },
+  "siteDomain": {
+    "message": "Domain"
+  },
+  "siteName": {
+    "message": "File name"
+  },
+  "siteFolder": {
+    "message": "Subfolder"
+  },
+  "siteSave": {
+    "message": "Save site rule"
+  },
+  "siteSaved": {
+    "message": "Saved"
+  },
+  "siteDelete": {
+    "message": "Delete site rule"
+  },
+  "siteVideo": {
+    "message": "Site video"
+  },
+  "refreshMedia": {
+    "message": "Refresh media"
+  },
+  "downloadAsTitle": {
+    "message": "Download as…"
+  },
+  "qualityLabel": {
+    "message": "Quality"
+  },
+  "qualityBest": {
+    "message": "Best available"
+  },
+  "containerLabel": {
+    "message": "Format"
+  },
+  "containerOriginal": {
+    "message": "Original"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "menuActions": {
+    "message": "More download options"
+  },
+  "menuAudioVideo": {
+    "message": "Download audio & video"
+  },
+  "menuDownloadAs": {
+    "message": "Download differently…"
+  },
+  "menuAlwaysDownloadAs": {
+    "message": "Always download differently…"
+  },
+  "menuAudioOnly": {
+    "message": "Download audio only"
+  },
+  "menuAlwaysAudioOnly": {
+    "message": "Always download audio only on this site"
+  },
+  "menuCopyUrl": {
+    "message": "Copy URL"
+  },
+  "menuAlwaysCopyUrl": {
+    "message": "Always copy URL on this site"
+  },
+  "menuSmartnaming": {
+    "message": "Smart naming"
+  },
+  "menuDetails": {
+    "message": "Details / preview"
+  },
+  "copyFailed": {
+    "message": "Copy failed"
+  },
+  "popupCopied": {
+    "message": "URL copied"
+  },
+  "downloadEngine": {
+    "message": "Download with"
+  },
+  "engineDesktop": {
+    "message": "Desktop app"
+  },
+  "engineBrowser": {
+    "message": "Browser worker (WASM)"
+  },
+  "menuBrowserDownload": {
+    "message": "Download in browser (WASM)"
+  },
+  "browserWorkerStarted": {
+    "message": "Opened worker"
+  },
+  "browserWorkerTitle": {
+    "message": "Browser media download"
+  },
+  "browserWorkerHint": {
+    "message": "Keep this tab open until the browser finishes saving the file. For protected, live, or large media, use the desktop app."
+  },
+  "browserWorkerMissing": {
+    "message": "Download job not found"
+  },
+  "browserWorkerDone": {
+    "message": "Saved to browser downloads"
+  },
+  "popupPanelUnavailable": {
+    "message": "Side panels are unavailable in this window. Use the popup or the download panel on the episode page."
+  },
+  "browserWorkerFailed": {
+    "message": "Browser processing failed"
+  },
+  "askQuestion": {
+    "message": "Download this file with the app?"
+  },
+  "askApp": {
+    "message": "Download with app"
+  },
+  "askBrowser": {
+    "message": "Download in browser"
+  },
+  "popupAskIntercept": {
+    "message": "Ask before handing over"
+  }
+}

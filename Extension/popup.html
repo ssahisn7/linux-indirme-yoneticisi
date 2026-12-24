@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux Download Manager</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="20" height="20"><span>Linux Download Manager</span></div>
+    <div class="top-actions"><span class="status"><span id="dot" class="dot"></span><span id="statusText" data-i18n="popupConnecting">Connecting…</span></span><button id="openPanel" class="icon-button" data-i18n-title="popupOpenPanel" aria-label="Open side panel">▣</button></div>
+  </header>
+
+  <div id="offline" class="offline hidden"><span data-i18n="popupOfflineBox">The app is not running. Open Linux Download Manager.</span><button id="launch" class="hidden" data-i18n="popupLaunch">Open App</button></div>
+
+  <main>
+    <section class="media-section">
+      <div class="section-heading"><h2><span data-i18n="popupMediaTitle">Captured media</span> <span id="count"></span></h2><button id="refreshMedia" class="icon-button" data-i18n-title="refreshMedia" aria-label="Refresh media">↻</button></div>
+      <ul id="media" class="media-list"></ul>
+      <p id="noMedia" class="empty" data-i18n="popupNoMedia">No media captured in this tab yet. Start playing a video and it will appear here.</p>
+    </section>
+
+    <details class="secondary-section">
+      <summary data-i18n="popupDownloadsTitle">Downloads</summary>
+      <ul id="dl" class="download-list"></ul>
+      <p id="noDl" class="empty" data-i18n="popupNoDownloads">No active downloads. Started downloads show their progress here and on the toolbar badge.</p>
+    </details>
+
+    <details id="historySection" class="secondary-section">
+      <summary data-i18n="historyTitle">Download history</summary>
+      <ul id="history" class="history-list"></ul>
+      <button id="clearHistory" data-i18n="historyClear">Clear history</button>
+    </details>
+  </main>
+
+  <details id="settingsSection" class="settings-section">
+    <summary><span class="gear" aria-hidden="true">⚙</span><span data-i18n="popupSettings">Settings</span></summary>
+    <div class="settings-content">
+      <label class="toggle"><input type="checkbox" id="intercept"> <span data-i18n="popupIntercept">Hand downloads over to the app</span></label>
+      <label class="toggle"><input type="checkbox" id="askBeforeIntercept"> <span data-i18n="popupAskIntercept">Ask before handing over</span></label>
+      <label class="toggle"><input type="checkbox" id="sniff"> <span data-i18n="popupSniff">Find videos on web pages</span></label>
+      <label class="toggle"><input type="checkbox" id="autoLaunch"> <span data-i18n="popupAutoLaunch">Start the app when a download comes in</span></label>
+      <button id="pageVideo" data-i18n="popupPageVideo">Download video from this page (yt-dlp)</button>
+      <button id="pageLink" data-i18n="popupPageLink">Save the page address as a file</button>
+      <label><span data-i18n="popupPort">App port</span><input type="number" id="port" min="1024" max="65535"></label>
+      <label><span data-i18n="popupMinSize">Only capture downloads larger than (MB, 0 = all)</span><input type="number" id="minSize" min="0"></label>
+      <label><span data-i18n="audioLanguage">Preferred audio language</span><input id="audioLanguage" placeholder="en"></label>
+      <label><span data-i18n="subtitleLanguages">Subtitle languages</span><input id="subtitleLanguages" placeholder="en,tr"></label>
+      <p class="muted" data-i18n="trackHint">Used for new video downloads when tracks are available.</p>
+      <h3 data-i18n="siteRuleTitle">Site naming rule</h3>
+      <label><span data-i18n="siteDomain">Domain</span><input id="siteDomain" placeholder="example.com"></label>
+      <label><span data-i18n="siteName">File name</span><input id="siteName" placeholder="{title}"></label>
+      <label><span data-i18n="siteFolder">Subfolder</span><input id="siteFolder" placeholder="Videos"></label>
+      <div class="setting-buttons"><button id="saveSiteRule" data-i18n="siteSave">Save site rule</button><button id="deleteSiteRule" data-i18n="siteDelete">Delete site rule</button></div>
+    </div>
+  </details>
+
+  <dialog id="downloadDialog" aria-labelledby="downloadDialogTitle">
+    <form method="dialog">
+      <h2 id="downloadDialogTitle" data-i18n="downloadAsTitle">Download as…</h2>
+      <label><span data-i18n="siteName">File name</span><input id="downloadName" maxlength="160"></label>
+      <label><span data-i18n="qualityLabel">Quality</span><select id="downloadQuality">
+        <option value="0" data-i18n="qualityBest">Best available</option><option value="2160">2160p</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option>
+      </select></label>
+      <label><span data-i18n="containerLabel">Format</span><select id="downloadContainer"><option value="mp4">MP4</option><option value="mkv">MKV</option><option value="webm">WebM</option><option value="original" data-i18n="containerOriginal">Original</option></select></label>
+      <label><span data-i18n="downloadEngine">Download with</span><select id="downloadEngine"><option value="desktop" data-i18n="engineDesktop">Desktop app</option><option value="browser" data-i18n="engineBrowser">Browser worker (WASM)</option></select></label>
+      <div class="dialog-actions"><button value="cancel" data-i18n="cancel">Cancel</button><button id="confirmDownloadAs" value="download" class="primary" data-i18n="popupDownload">Download</button></div>
+    </form>
+  </dialog>
+  <script src="ui-language.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
