@@ -7,7 +7,7 @@ from PySide6.QtGui import QAction, QActionGroup, QGuiApplication, QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QCheckBox, QMenu, QMessageBox, QSystemTrayIcon
 
-from . import APP_NAME, VERSION, captypes, nativehost, paths, updater
+from . import APP_NAME, VERSION, captypes, nativehost, paths, securedns, updater
 from .i18n import _
 from .scheduler import AFTER_DONE_LABELS, Scheduler
 from .segmented import limiter
@@ -76,6 +76,8 @@ class AppContext:
         self.icon = QIcon(icon_path()) if icon_path() else app.style().standardIcon(app.style().StandardPixmap.SP_ArrowDown)
         app.setWindowIcon(self.icon)
 
+        securedns.set_enabled(settings.secureDns)
+        settings.on_change(lambda k, v: k == "secureDns" and securedns.set_enabled(v))
         init_main_invoker()
         self.installer = ToolInstaller()
         self.store = DownloadStore(settings, self.installer)

@@ -352,6 +352,9 @@ TR = {
     "Also move the downloaded files to the Trash ({0})": "İndirilen dosyaları da Çöp Kutusu'na taşı ({0})",
     "Remove {0} download(s) and move the files to the Trash?": "{0} indirme kaldırılıp dosyaları Çöp Kutusu'na taşınsın mı?",
     "could not be moved to the Trash": "Çöp Kutusu'na taşınamadı",
+    "Use encrypted DNS (for networks that restrict sites such as YouTube)": "Şifreli DNS kullan (YouTube gibi siteleri kısıtlayan ağlar için)",
+    "Site addresses are looked up at Cloudflare (1.1.1.1) instead of the network's DNS. Applies to downloads started from now on; system settings do not change.":
+        "Site adresleri ağın DNS'i yerine Cloudflare'e (1.1.1.1) sorulur. Bundan sonra başlayan indirmelerde geçerlidir; sistem ayarları değişmez.",
     "Start when I log in (in the notification area)": "Oturum açılınca başlat (bildirim alanında)",
     "When starting at login, stay hidden in the notification area": "Oturum açılınca pencereyi açma, bildirim alanında beklesin",
     "The app must be running (e.g. “Start when I log in”). Add downloads with “Don't start now” or pause them to leave them for the scheduler. While downloads run, the computer does not go to sleep.":

@@ -29,6 +29,7 @@ DEFAULTS = {
     "denoPromptSuppressed": False,
     "chromiumExtensionIDs": [],
     "language": "",                   # "" = system, "en", "tr"
+    "secureDns": False,
     "speedLimitKB": 0,                # KB/s for all downloads together, 0 = unlimited
     "scheduleStartEnabled": False,    # resume paused/queued downloads every day at scheduleStartTime
     "scheduleStartTime": "02:00",

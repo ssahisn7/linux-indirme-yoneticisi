@@ -13,7 +13,7 @@ import time
 from .i18n import _
 from .models import Segment
 from .segmented import SegmentedDownloader, unhide_file
-from . import video as vd
+from . import securedns, video as vd
 
 DIRECT_PROTOCOLS = {"http", "https"}
 
@@ -148,6 +148,7 @@ class FastVideoJob:
             args += ["--cookies", self.cookie_file]
         if deno := vd.locate_deno():
             args += ["--js-runtimes", "deno:" + deno]
+        args += securedns.proxy_arguments()
         args.append(self.url)
         with self._lock:
             if self._stopped:

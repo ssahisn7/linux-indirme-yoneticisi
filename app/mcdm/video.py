@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass
 from urllib.parse import urlsplit, urlunsplit
 
-from . import paths
+from . import paths, securedns
 from .i18n import _
 from .system import CREATE_NO_WINDOW, exe_name, kill_tree
 
@@ -319,6 +319,7 @@ class VideoJob:
             args += ["--cookies", cf]
         if deno := locate_deno():
             args += ["--js-runtimes", "deno:" + deno]
+        args += securedns.proxy_arguments()
         from .segmented import limiter
         if limiter.rate > 0:
             # yt-dlp runs its own connections; it gets the limit when it starts (changes apply to the next video).
