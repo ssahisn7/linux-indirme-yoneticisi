@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "linux-download-manager@local": {
+      "updates": [
+        {
+          "version": "1.7.32",
+          "update_link": "https://github.com/ssahisn7/linux-indirme-yoneticisi/releases/download/v1.7.32/linux-download-manager-firefox.xpi",
+          "update_hash": "sha256:9cdb6b76a2127c37c1b620a4aaa717de4c7bd713e5029e9b8e056281d23f5322",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

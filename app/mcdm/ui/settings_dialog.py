@@ -638,9 +638,9 @@ class SettingsDialog(QDialog):
             self.conn_labels[kind] = status
             g.addWidget(status)
             if kind == "firefox":
-                steps = _("1. “Prepare files” creates the Firefox add-on.\n2. “Open Firefox” opens about:debugging ▸ This Firefox.\n"
-                          "3. Click “Load Temporary Add-on…” and choose manifest.json in the opened folder.\n"
-                          "Firefox removes temporary add-ons when it quits; repeat step 3 after a restart.")
+                steps = _("Click “Install permanent add-on” and allow it in Firefox. It stays after a restart and updates itself.\n"
+                          "If Firefox only downloads the file: about:addons ▸ gear ▸ Install Add-on From File….\n"
+                          "The other buttons are for a temporary test copy, which Firefox removes when it quits.")
             else:
                 steps = _("1. “Prepare files” copies the extension to a folder and opens it.\n"
                           "2. “Open extensions page” opens {0}.\n"
@@ -649,6 +649,11 @@ class SettingsDialog(QDialog):
             lbl.setWordWrap(True)
             g.addWidget(lbl)
             row = QHBoxLayout()
+            if kind == "firefox":
+                b0 = QPushButton(_("Install permanent add-on"))
+                b0.clicked.connect(lambda _c=False: self._install_firefox_addon())
+                b0.setEnabled(kind in installed)
+                row.addWidget(b0)
             b1 = QPushButton(_("Prepare files"))
             b1.clicked.connect(lambda _c=False, k=kind: self._prepare(k))
             b2 = QPushButton(_("Open Firefox") if kind == "firefox" else _("Open extensions page"))
@@ -672,6 +677,15 @@ class SettingsDialog(QDialog):
             browser.reveal(folder)
         except Exception as e:
             QMessageBox.warning(self, _("Browser"), str(e))
+
+    def _install_firefox_addon(self):
+        try:
+            nativehost.register(self.s)
+        except Exception as e:
+            QMessageBox.warning(self, _("Browser"), str(e))
+            return
+        if not browser.open_signed_firefox_addon():
+            QMessageBox.warning(self, _("Browser"), _("Firefox could not be opened."))
 
     def _open_page(self, kind):
         page = browser.BROWSERS[kind]["page"]

@@ -47,7 +47,7 @@ Kaldırma (indirilen dosyalar kalır; önce uygulamayı kapatın):
 rm -rf ~/.local/share/linux-download-manager ~/.local/share/applications/linux-download-manager.desktop ~/.config/autostart/linux-download-manager.desktop "$(xdg-user-dir DESKTOP)/linux-download-manager.desktop"
 ```
 
-**Eklentiyi yükleme:** Ayarlar ▸ Tarayıcı ▸ *Dosyaları hazırla* → *Eklenti sayfasını aç* (açılmazsa *Adresi kopyala*) → *Geliştirici modu* → *Paketlenmemiş öğe yükle* → ilgili klasör. Firefox: `about:debugging#/runtime/this-firefox` ▸ *Geçici Eklenti Yükle…* → `manifest.json` (Firefox kapanınca silinir). Native host kaydı (`local.linuxdownloadmanager`) tarayıcının yapılandırma klasörüne yazılır; tarayıcı hiç açılmamışsa yazılmaz.
+**Eklentiyi yükleme:** Ayarlar ▸ Tarayıcı ▸ *Dosyaları hazırla* → *Eklenti sayfasını aç* (açılmazsa *Adresi kopyala*) → *Geliştirici modu* → *Paketlenmemiş öğe yükle* → ilgili klasör. Firefox: *Kalıcı eklentiyi kur* düğmesi Mozilla imzalı eklentiyi son Release'ten açar; Firefox yalnız indirirse `about:addons` ▸ dişli ▸ *Dosyadan eklenti kur…*. Yeni sürümleri Firefox kendisi alır. Native host kaydı (`local.linuxdownloadmanager`) tarayıcının yapılandırma klasörüne yazılır; tarayıcı hiç açılmamışsa yazılmaz.
 
 Güncelleme için GitHub hesabı ya da token gerekmez.
 
@@ -83,6 +83,8 @@ Yeni Release çıkınca ana pencerede yeşil **Güncelleme var** düğmesi gör�
 - `requirements.txt` değiştiyse paketler önce kurulur; kurulamazsa güncelleme yapılmaz.
 - Uygulama yeniden açılır, indirmeler kaldığı yerden sürer.
 
+Firefox eklentisi ayrıca `firefox/updates.json` üzerinden Firefox tarafından güncellenir. İmzalama: `python3 firefox/imzala.py`; çıkan `dist/linux-download-manager-firefox.xpi` her Release'e eklenir.
+
 ## Sınırlar
 
 - Ubuntu'nun snap Firefox/Chromium'u native host'u çalıştıramayabilir: yakalama çalışır ama uygulamayı elle açın.
@@ -96,6 +98,7 @@ Extension/    tarayıcı eklentisi
 app/mcdm/     segmented (motor) · store (kuyruk) · fastvideo · video · grabber (Site Yakalayıcı) · scheduler
               handoff (taşıma) · diskguard · updater · server (köprü) · nativehost · ui/
 app/tests/    Python testleri        tests/   eklenti testleri (node)
+firefox/      imzala.py · updates.json (Firefox eklentisinin imzası ve güncellemesi)
 linux/        setup.sh · run.sh · drive_outbox.py · drive_cleanup.py · install-drive-outbox.sh
 ```
 

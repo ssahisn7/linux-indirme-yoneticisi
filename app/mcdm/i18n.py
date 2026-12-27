@@ -266,8 +266,10 @@ TR = {
     "Bridge port:": "Köprü portu:",
     "Bridge:": "Köprü:",
     "(not found)": "(bulunamadı)",
-    "1. “Prepare files” creates the Firefox add-on.\n2. “Open Firefox” opens about:debugging ▸ This Firefox.\n3. Click “Load Temporary Add-on…” and choose manifest.json in the opened folder.\nFirefox removes temporary add-ons when it quits; repeat step 3 after a restart.":
-        "1. “Dosyaları hazırla” Firefox eklentisini oluşturur.\n2. “Firefox'u aç” about:debugging ▸ Bu Firefox sayfasını açar.\n3. “Geçici Eklenti Yükle…” düğmesine tıklayıp açılan klasördeki manifest.json dosyasını seçin.\nFirefox kapanınca geçici eklentiler kaldırılır; yeniden başlattıktan sonra 3. adımı tekrarlayın.",
+    "Click “Install permanent add-on” and allow it in Firefox. It stays after a restart and updates itself.\nIf Firefox only downloads the file: about:addons ▸ gear ▸ Install Add-on From File….\nThe other buttons are for a temporary test copy, which Firefox removes when it quits.":
+        "“Kalıcı eklentiyi kur” düğmesine basıp Firefox'ta izin verin. Yeniden başlatınca silinmez, kendini günceller.\nFirefox dosyayı yalnız indirirse: about:addons ▸ dişli ▸ Dosyadan eklenti kur…\nDiğer düğmeler, Firefox kapanınca silinen geçici deneme kopyası içindir.",
+    "Install permanent add-on": "Kalıcı eklentiyi kur",
+    "Firefox could not be opened.": "Firefox açılamadı.",
     "1. “Prepare files” copies the extension to a folder and opens it.\n2. “Open extensions page” opens {0}.\n3. Turn on “Developer mode”, click “Load unpacked” and choose the opened folder.":
         "1. “Dosyaları hazırla” eklentiyi bir klasöre kopyalar ve klasörü açar.\n2. “Eklentiler sayfasını aç” {0} adresini açar.\n3. “Geliştirici modu”nu açın, “Paketlenmemiş öğe yükle”ye tıklayın ve açılan klasörü seçin.",
     "Prepare files": "Dosyaları hazırla",

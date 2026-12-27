@@ -20,7 +20,7 @@ from .store import DEFAULT_USER_AGENT
 REPO = "ssahisn7/linux-indirme-yoneticisi"
 ROOT = Path(__file__).resolve().parents[2]   # app/mcdm/updater.py -> the folder holding app/ and linux/
 # What an update replaces; everything else under ROOT (.git of a clone, old yedek folders) stays as it is.
-PARTS = ("app", "linux", "Extension", "tests", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md", ".gitignore", ".gitattributes")
+PARTS = ("app", "linux", "Extension", "firefox", "tests", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md", ".gitignore", ".gitattributes")
 RESUME_FILE = "resume-after-update.json"
 
 

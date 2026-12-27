@@ -16,6 +16,11 @@ if is_windows():
     import winreg
 
 FIREFOX_GECKO_ID = "linux-download-manager@local"
+FIREFOX_MIN_VERSION = "140.0"
+FIREFOX_UPDATE_URL = "https://raw.githubusercontent.com/ssahisn7/linux-indirme-yoneticisi/main/firefox/updates.json"
+FIREFOX_RELEASES = "https://github.com/ssahisn7/linux-indirme-yoneticisi/releases"
+FIREFOX_XPI_NAME = "linux-download-manager-firefox.xpi"
+FIREFOX_XPI_URL = f"{FIREFOX_RELEASES}/latest/download/{FIREFOX_XPI_NAME}"
 
 BROWSERS = {
     "chrome": {"name": "Google Chrome", "exe": "chrome.exe", "page": "chrome://extensions"},
@@ -233,7 +238,8 @@ def prepare_firefox(dest):
     m["permissions"] = [p for p in m["permissions"] if p != "sidePanel"]
     m["browser_specific_settings"] = {"gecko": {
         "id": FIREFOX_GECKO_ID,
-        "strict_min_version": "140.0",
+        "strict_min_version": FIREFOX_MIN_VERSION,
+        "update_url": FIREFOX_UPDATE_URL,
         "data_collection_permissions": {"required": ["none"]},
     }}
     (dest / "manifest.json").write_text(json.dumps(m, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -243,6 +249,18 @@ def prepare_firefox(dest):
             if f.is_file():
                 z.write(f, f.relative_to(dest).as_posix())
     return dest
+
+
+def open_signed_firefox_addon():
+    exe = browser_exe("firefox")
+    if not exe:
+        return False
+    try:
+        subprocess.Popen([exe, FIREFOX_XPI_URL], start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
+    except OSError:
+        return False
 
 
 def files_prepared(kind):

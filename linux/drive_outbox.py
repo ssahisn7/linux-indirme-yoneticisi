@@ -45,6 +45,9 @@ except ImportError:      # Windows test runs only: the uploader itself runs on L
 LEDGER_VERSION = 1
 MIN_AGE = 120                     # seconds since last change; only a heuristic, the app hands off complete files
 EXCLUDED_SUFFIXES = (".part", ".crdownload", ".tmp")
+SUBTITLE_SUFFIXES = (".srt", ".vtt", ".ass")
+VIDEO_SUFFIXES = (".mp4", ".mkv", ".webm", ".m4v")
+STALE_PART_AGE = 24 * 3600
 CHUNK = 1024 * 1024
 EMPTY_DIR_AGE = 10 * 60           # an emptied folder goes after this long untouched (user, 2026-11-30); a download
                                   # that starts meanwhile recreates its folder anyway
@@ -243,7 +246,22 @@ class Outbox:
             return "normal dosya değil", None
         if now - st.st_mtime < MIN_AGE:
             return "yeni değişti, sonraki turda", None
+        if path.suffix.lower() in SUBTITLE_SUFFIXES and self.video_pending(path.parent, now):
+            return "videosu henüz bitmedi, bekliyor", None
         return None, st
+
+    @staticmethod
+    def video_pending(folder, now):
+        for entry in os.scandir(folder):
+            name = entry.name.lower()
+            limit = (STALE_PART_AGE if name.endswith(EXCLUDED_SUFFIXES) else
+                     MIN_AGE if name.endswith(VIDEO_SUFFIXES) else 0)
+            try:
+                if limit and now - entry.stat(follow_symlinks=False).st_mtime < limit:
+                    return True
+            except FileNotFoundError:
+                return True
+        return False
 
     def digest(self, path, st, rel, cache):
         sig = signature(st)

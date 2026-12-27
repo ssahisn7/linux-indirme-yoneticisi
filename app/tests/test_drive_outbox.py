@@ -298,6 +298,29 @@ class OutboxTests(unittest.TestCase):
         self.assertNotIn("link.mp4", self.drive.copies)
         self.assertIn("young.mp4: yeni değişti", out)
 
+    def test_subtitle_waits_until_its_folder_has_no_unfinished_or_fresh_video(self):
+        self.init_empty()
+        srt = "Dizi/Sezon 1/Kaynak/Video/Dizi - S01E02.srt"
+        part = self.put("Dizi/Sezon 1/Kaynak/Video/.dm-1-0.part", age=time.time())
+        self.put(srt)
+        self.put("Baska/Sezon 1/Baska - S01E01.srt")
+        _, out = self.quiet(self.outbox.once)
+        self.assertEqual(self.drive.copies, ["Baska/Sezon 1/Baska - S01E01.srt"])
+        self.assertIn("videosu henüz bitmedi", out)
+        video = part.rename(part.with_name("Dizi - S01E02.mp4"))
+        self.quiet(self.outbox.once)
+        self.assertNotIn(srt, self.drive.copies)
+        os.utime(video, (OLD, OLD))
+        self.quiet(self.outbox.once)
+        self.assertIn(srt, self.drive.copies)
+
+    def test_abandoned_part_does_not_hold_a_subtitle_forever(self):
+        self.init_empty()
+        self.put("Dizi/eski.part", age=time.time() - 2 * 86400)
+        self.put("Dizi/Dizi - S01E01.srt")
+        self.quiet(self.outbox.once)
+        self.assertEqual(self.drive.copies, ["Dizi/Dizi - S01E01.srt"])
+
     def test_corrupt_ledger_stops_without_reset_or_upload(self):
         self.init_empty()
         self.put("Dizi/Sezon 1/Dizi - S01E01.mp4")
