@@ -1,7 +1,10 @@
+import http.client
+import http.server
 import io
 import json
 import os
 import tempfile
+import threading
 import unittest
 import urllib.error
 import zipfile
@@ -12,6 +15,16 @@ from unittest import mock
 from mcdm import VERSION, updater
 
 TOP = "ssahisn7-linux-indirme-yoneticisi-abc1234/"
+
+
+def _zip_body():
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as z:
+        z.writestr("a.bin", b"x" * 100_000)
+    return data.getvalue()
+
+
+BODY = _zip_body()
 
 
 def release_json(tag="v9.9.9", body="Notlar"):
@@ -118,16 +131,51 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(updater.check("old", opener, current="1.7.13").version, "1.7.99")
         self.assertEqual(seen, ["Bearer old", None])
 
+    def test_cut_download_is_tried_again(self):
+        class Broken(_Resp):
+            def read(self, n=-1):
+                raise http.client.IncompleteRead(b"")
+        answers = [Broken(b""), _Resp(BODY[:-50], {"Content-Length": str(len(BODY))}), _Resp(BODY[:-50]), _Resp(BODY)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = updater.download(REL, "", opener=lambda req, timeout=0: answers.pop(0), dest=tmp, sleep=lambda s: None)
+            self.assertEqual(path.read_bytes(), BODY)
+
+    def test_always_cut_download_leaves_no_zip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(updater.UpdateError, "eksik indi"):
+                updater.download(REL, "", opener=lambda req, timeout=0: _Resp(BODY[:-50]), dest=tmp, sleep=lambda s: None)
+            self.assertFalse(any(Path(tmp).glob("*.zip")))
+
+    def test_default_download_keeps_the_connection_open(self):
+        seen = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append(self.headers.get("Connection"))
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(BODY)))
+                self.end_headers()
+                self.wfile.write(BODY)
+
+            def log_message(self, *a):
+                pass
+        with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server, tempfile.TemporaryDirectory() as tmp:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            rel = updater.Release("9.9.9", "v9.9.9", "", f"http://127.0.0.1:{server.server_port}/z")
+            self.assertEqual(updater.download(rel, "", dest=tmp).read_bytes(), BODY)
+            server.shutdown()
+        self.assertEqual(seen, ["keep-alive"])
+
     def test_download_writes_part_then_zip(self):
         seen = []
         with tempfile.TemporaryDirectory() as tmp:
             def op(req, timeout=0):
                 seen.append(req)
-                return _Resp(b"x" * 100_000, {"Content-Length": "100000"})
+                return _Resp(BODY, {"Content-Length": str(len(BODY))})
             got = []
             path = updater.download(REL, "tok", lambda d, t: got.append((d, t)), op, dest=tmp)
-            self.assertEqual(path.read_bytes(), b"x" * 100_000)
-            self.assertEqual(got[-1], (100_000, 100_000))
+            self.assertEqual(path.read_bytes(), BODY)
+            self.assertEqual(got[-1], (len(BODY), len(BODY)))
             self.assertFalse(any(Path(tmp).glob("*.part")))
         self.assertEqual(seen[0].get_header("Authorization"), "Bearer tok")
         self.assertEqual(seen[0].get_header("Accept"), "application/vnd.github+json")   # source zip: 415 otherwise
