@@ -3,9 +3,9 @@
     "linux-download-manager@local": {
       "updates": [
         {
-          "version": "1.7.34",
-          "update_link": "https://github.com/ssahisn7/linux-indirme-yoneticisi/releases/download/v1.7.34/linux-download-manager-firefox.xpi",
-          "update_hash": "sha256:8054d31e548983b38e23417f37b6ff702239090f346ce54d9fdde73ad80c9eb5",
+          "version": "1.7.35",
+          "update_link": "https://github.com/ssahisn7/linux-indirme-yoneticisi/releases/download/v1.7.35/linux-download-manager-firefox.xpi",
+          "update_hash": "sha256:551c8bd9ff840eb845d4e8827b504f175501a3aac467b077efbbc960aaae935b",
           "applications": {
             "gecko": {
               "strict_min_version": "140.0"
