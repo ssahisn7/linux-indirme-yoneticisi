@@ -273,9 +273,33 @@ class SegmentedDownloader:
         except Exception as e:  # network errors, disk errors
             self._fail(e)
 
+    def _is_page(self, r):
+        """A web page where a file was asked for (".exe", ".zip"…). Only its first bytes prove it: some servers label
+        real files text/html."""
+        from .captypes import _TABLE
+        ext = urlsplit(self.url).path.rpartition(".")[2].lower()
+        if (ext not in set().union(*_TABLE.values()) or r.headers.get("content-disposition")
+                or "text/html" not in (r.headers.get("content-type") or "").lower() or not 200 <= r.status_code <= 299):
+            return False
+        body = self._get(None)
+        try:
+            head = next(body.iter_content(1024), b"").lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+        finally:
+            body.close()
+        return head.startswith((b"<!doctype html", b"<html", b"<!--"))
+
     def _probe(self):
         self._mode = "probing"
         r = self._get("bytes=0-0")
+        if self._is_page(r):
+            # get.videolan.org shows browsers a "your download starts" page at the file's own address and sends
+            # everything else to the file: a 29 KB page was saved as vlc-….exe (user, 2026-12-28).
+            r.close()
+            self.headers = {k: v for k, v in self.headers.items() if k.lower() != "user-agent"} | {"User-Agent": "mcdm"}
+            r = self._get("bytes=0-0")
+            if self._is_page(r):
+                r.close()
+                raise DownloadError(_("The server sent a web page instead of the file. Open the link in the browser and start the download there."))
         try:
             status = r.status_code
             if not 200 <= status <= 299:

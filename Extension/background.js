@@ -408,7 +408,7 @@ async function showGlobalBadgeEverywhere(enabled) {
   for (const { id } of tabs) {
     let text = null;
     if (!enabled) {
-      try { const count = (await readMedia(id)).length; text = count ? String(count) : ''; } catch { return; }
+      try { const count = (await visibleMedia(id)).length; text = count ? String(count) : ''; } catch { return; }
     }
     try { await api.action.setBadgeText({ tabId: id, text }); } catch {}
   }
@@ -723,10 +723,12 @@ async function readMedia(tabId) {
 async function writeMedia(tabId, list) {
   if (api.storage.session) await api.storage.session.set({ [mediaKey(tabId)]: list });
   else memoryMedia.set(tabId, new Map(list.map((entry) => [entry.url, entry])));
-  await paintBadge(list.length ? `${list.length}` : '', BADGE_BLUE, tabId);
+  const count = (await visibleMedia(tabId, list)).length;
+  await paintBadge(count ? `${count}` : '', BADGE_BLUE, tabId);
 }
 async function clearMedia(tabId) {
   if (api.storage.session) await api.storage.session.remove(mediaKey(tabId));
+  await writeMasters(tabId, null);
   memoryMedia.delete(tabId);
   await paintBadge('', null, tabId);
 }
@@ -742,6 +744,74 @@ function normalizeKey(url) {
   for (const p of VOLATILE_PARAMS) u.searchParams.delete(p);
   const query = u.searchParams.toString();
   return u.origin + u.pathname + (query && `?${query}`);
+}
+
+// ---------- HLS main playlists ----------
+// A main playlist names one list per quality and, on many sites, a separate one for the sound. A quality's own list is
+// then a silent video (user, 2026-12-28), so the lists of a known main playlist are not offered on their own.
+const memoryMasters = new Map();   // tabId -> {key of the main playlist: {children: [keys], height}}
+const mastersKey = (tabId) => `masters:${tabId}`;
+async function readMasters(tabId) {
+  if (!api.storage.session) return memoryMasters.get(tabId) || {};
+  const key = mastersKey(tabId);
+  return (await api.storage.session.get(key))[key] || {};
+}
+async function writeMasters(tabId, masters) {
+  if (!api.storage.session) masters ? memoryMasters.set(tabId, masters) : memoryMasters.delete(tabId);
+  else if (masters) await api.storage.session.set({ [mastersKey(tabId)]: masters });
+  else await api.storage.session.remove(mastersKey(tabId));
+}
+// -> {children, height} of a main playlist, null for a plain list of segments.
+function parseMaster(text, url) {
+  if (!/^\uFEFF?\s*#EXTM3U/.test(text || '') || !/^#EXT-X-STREAM-INF:/m.test(text)) return null;
+  const own = normalizeKey(url), children = new Set();
+  const add = (address) => { try { children.add(normalizeKey(new URL(address, url).href)); } catch {} };
+  let height = 0, variant = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line.startsWith('#EXT-X-STREAM-INF:')) {
+      variant = true;
+      height = Math.max(height, Number(line.match(/RESOLUTION=\d+x(\d+)/)?.[1]) || 0);
+    } else if (line.startsWith('#EXT-X-MEDIA:')) {
+      const address = line.match(/TYPE=(?:AUDIO|VIDEO)\b/) && line.match(/URI="([^"]+)"/)?.[1];
+      if (address) add(address);
+    } else if (line && !line.startsWith('#') && variant) { add(line); variant = false; }
+  }
+  children.delete(own);
+  return children.size ? { children: [...children], height } : null;
+}
+let masterWrites = Promise.resolve();   // one at a time: two playlists learned together must not overwrite each other
+async function learnMaster(tabId, entry) {
+  let text = '';
+  // The page's own frame asks first: the server may check the Referer, which an extension page cannot send.
+  try { text = await api.tabs.sendMessage(tabId, { type: 'readPlaylist', url: entry.url }, { frameId: entry.frameId >= 0 ? entry.frameId : 0 }) || ''; } catch {}
+  if (typeof text !== 'string' || !text) {
+    try {
+      const res = await fetch(entry.url, { credentials: 'include', signal: AbortSignal.timeout(8000) });
+      text = res.ok ? await res.text() : '';
+    } catch { return; }
+  }
+  const master = parseMaster(text, entry.url);
+  if (!master) return;
+  masterWrites = masterWrites.then(async () => {
+    const list = await readMedia(tabId);
+    if (!list.some((m) => m.key === entry.key)) return;   // the tab moved on meanwhile
+    await writeMasters(tabId, { ...await readMasters(tabId), [entry.key]: master });
+    const count = (await visibleMedia(tabId, list)).length;
+    await paintBadge(count ? `${count}` : '', BADGE_BLUE, tabId);
+  }).catch(reportBackgroundError);
+  await masterWrites;
+}
+// What the popup and the page panel show. The season queue keeps reading the full list: it asks for an exact quality.
+async function visibleMedia(tabId, list) {
+  const items = list || await readMedia(tabId);
+  const masters = await readMasters(tabId);
+  const present = items.filter((m) => masters[m.key]);
+  if (!present.length) return items;
+  const hidden = new Set(present.flatMap((m) => masters[m.key].children));
+  return items.filter((m) => !hidden.has(m.key))
+    .map((m) => (masters[m.key] ? { ...m, master: true, ...(masters[m.key].height ? { height: masters[m.key].height, width: 0 } : {}) } : m))
+    .sort((a, b) => Number(Boolean(b.master)) - Number(Boolean(a.master)));
 }
 
 // The DOM scan names the frame that really plays the media. Network hits may come from an older frame,
@@ -806,6 +876,7 @@ async function addMedia(tabId, info) {
     latest.unshift(merged);
   }
   await writeMedia(tabId, latest.slice(0, MAX_MEDIA));
+  if (!known && fresh.kind === 'hls') learnMaster(tabId, fresh).catch(reportBackgroundError);
 }
 
 // One entry per Instagram clip: its best video track (highest bitrate seen) plus the matching audio track.
@@ -1046,7 +1117,7 @@ const MESSAGE_HANDLERS = {
     if (!(await ensureApp(await getSettings()))) throw new Error('Uygulama açılamadı.');
     return bridgeJSON('/turkanime/open', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:u.href})});
   },
-  getMedia: (msg, sender) => readMedia(sender.tab?.id ?? msg.tabId),
+  getMedia: (msg, sender) => visibleMedia(sender.tab?.id ?? msg.tabId),
   hideMedia: async (msg) => { await hideMedia(msg.tabId, msg.key); return OK; },
   history: async () => (await api.storage.local.get('history')).history || [],
   clearHistory: async () => { await api.storage.local.remove('history'); return OK; },

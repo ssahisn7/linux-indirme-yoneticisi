@@ -258,6 +258,12 @@
   "menuDetails": {
     "message": "Details / preview"
   },
+  "mediaMaster": {
+    "message": "Main list"
+  },
+  "mediaMasterHint": {
+    "message": "Holds every quality and the sound: this is the one to download."
+  },
   "copyFailed": {
     "message": "Copy failed"
   },

@@ -258,6 +258,12 @@
   "menuDetails": {
     "message": "Ayrıntılar / önizleme"
   },
+  "mediaMaster": {
+    "message": "Ana liste"
+  },
+  "mediaMasterHint": {
+    "message": "Bütün kaliteler ve ses bu listede; indirilecek olan budur."
+  },
   "copyFailed": {
     "message": "Kopyalanamadı"
   },

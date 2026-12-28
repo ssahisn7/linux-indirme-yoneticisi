@@ -167,6 +167,14 @@ function menuButton(menu, label, action) {
   menu.appendChild(item);
 }
 
+// Every entry of a page gets the page's own episode name, so the end of the address is what tells them apart.
+function sourceTail(url) {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean).slice(-2).map((part) => (part.length > 40 ? '…' + part.slice(-39) : part));
+    return parts.join('/');
+  } catch { return ''; }
+}
+
 function buildMediaCard(m) {
   const card = document.createElement('li'); card.className = 'media-card';
   // No still: a direct video file previews itself (muted, plays on hover); streams and blobs cannot.
@@ -190,6 +198,7 @@ function buildMediaCard(m) {
   const close = document.createElement('button'); close.className = 'close-media'; close.textContent = '×'; close.title = t('popupRemove'); close.setAttribute('aria-label', close.title);
   close.onclick = async () => { await send({ type: 'hideMedia', tabId: tab.id, key: m.key }); loadMedia(); };
   titleRow.append(badge, title, close);
+  const source = document.createElement('div'); source.className = 'media-source'; source.textContent = m.kind === 'video-page' ? '' : sourceTail(m.url);
   const actions = document.createElement('div'); actions.className = 'media-actions';
   const edit = document.createElement('button'); edit.className = 'edit-button'; edit.textContent = '✎'; edit.title = t('menuDownloadAs'); edit.setAttribute('aria-label', edit.title);
   edit.onclick = () => openDownloadAs(m);
@@ -197,6 +206,7 @@ function buildMediaCard(m) {
   const type = document.createElement('span'); type.className = 'media-tag';
   type.textContent = m.kind === 'hls' ? 'M3U8' : m.kind === 'dash' ? 'MPD' : (m.type?.split('/')[1] || m.url.match(/\.([a-z0-9]+)(?:[?#]|$)/i)?.[1] || 'VIDEO').toUpperCase().slice(0, 8);
   tags.appendChild(type);
+  if (m.master) { const main = document.createElement('span'); main.className = 'media-tag master'; main.textContent = t('mediaMaster'); main.title = t('mediaMasterHint'); tags.appendChild(main); }
   if (m.height > 0) { const quality = document.createElement('span'); quality.className = 'media-tag quality'; quality.textContent = m.height + 'p'; tags.appendChild(quality); }
   if (m.label) { const label = document.createElement('span'); label.className = 'media-tag'; label.textContent = m.label; tags.appendChild(label); }
   const split = document.createElement('div'); split.className = 'split-download';
@@ -221,7 +231,7 @@ function buildMediaCard(m) {
   menuButton(menu, 'menuDetails', () => showDetails(card, m));
   expand.onclick = (event) => { event.stopPropagation(); document.querySelectorAll('.menu').forEach((other) => { if (other !== menu) other.classList.add('hidden'); }); menu.classList.toggle('hidden'); };
   split.append(download, expand);
-  actions.append(edit, tags, split); body.append(titleRow, actions); card.append(poster, body, menu);
+  actions.append(edit, tags, split); body.append(titleRow, source, actions); card.append(poster, body, menu);
   return card;
 }
 

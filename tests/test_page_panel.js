@@ -92,7 +92,7 @@ async function main() {
 
   const background = fs.readFileSync(path.join(__dirname, '../Extension/background.js'), 'utf8');
   let listener;
-  const bg = { api: { runtime: { onMessage: { addListener(fn) { listener = fn; } } } }, readMedia: async (id) => id };
+  const bg = { api: { runtime: { onMessage: { addListener(fn) { listener = fn; } } } }, visibleMedia: async (id) => id };
   vm.createContext(bg); vm.runInContext(background.slice(background.lastIndexOf('api.runtime.onMessage.addListener(')), bg);
   assert.equal(await new Promise((resolve) => listener({ type: 'getMedia', tabId: 999 }, { tab: { id: 7 } }, resolve)), 7);
   assert.equal(await new Promise((resolve) => listener({ type: 'getMedia', tabId: 999 }, {}, resolve)), 999);

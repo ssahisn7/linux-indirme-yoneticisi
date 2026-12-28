@@ -44,6 +44,9 @@ h2, h3 { margin: 0; }
 .media-tags { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .media-tag { padding: 3px 5px; border-radius: 4px; background: #35353b; color: #dddde3; font-size: 10px; white-space: nowrap; }
 .media-tag.quality { color: #8bcbff; }
+.media-tag.master { background: #1f4d2e; color: #a9f0bf; }
+.media-source { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-source:empty { display: none; }
 .split-download { display: flex; margin-left: auto; flex: none; border-radius: 6px; overflow: hidden; }
 .split-download button { height: 27px; margin: 0; border-radius: 0; border-color: var(--blue); background: var(--blue); color: #071420; font-weight: 600; font-size: 11px; }
 .split-download button + button { border-left: 1px solid #167dbd; padding: 3px 6px; font-size: 13px; }

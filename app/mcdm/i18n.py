@@ -270,6 +270,8 @@ TR = {
         "“Kalıcı eklentiyi kur” düğmesine basıp Firefox'ta izin verin. Yeniden başlatınca silinmez, kendini günceller.\nFirefox dosyayı yalnız indirirse: about:addons ▸ dişli ▸ Dosyadan eklenti kur…\nDiğer düğmeler, Firefox kapanınca silinen geçici deneme kopyası içindir.",
     "Install permanent add-on": "Kalıcı eklentiyi kur",
     "Firefox could not be opened.": "Firefox açılamadı.",
+    "The server sent a web page instead of the file. Open the link in the browser and start the download there.":
+        "Sunucu dosya yerine bir web sayfası gönderdi. Bağlantıyı tarayıcıda açıp indirmeyi oradan başlatın.",
     "1. “Prepare files” copies the extension to a folder and opens it.\n2. “Open extensions page” opens {0}.\n3. Turn on “Developer mode”, click “Load unpacked” and choose the opened folder.":
         "1. “Dosyaları hazırla” eklentiyi bir klasöre kopyalar ve klasörü açar.\n2. “Eklentiler sayfasını aç” {0} adresini açar.\n3. “Geliştirici modu”nu açın, “Paketlenmemiş öğe yükle”ye tıklayın ve açılan klasörü seçin.",
     "Prepare files": "Dosyaları hazırla",

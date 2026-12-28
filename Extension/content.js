@@ -220,6 +220,11 @@
       if (label) sendResponse(label);
       return undefined;
     }
+    if (msg?.type === 'readPlaylist') {   // Firefox: content.fetch is the page's own fetch, with its Referer
+      const read = typeof content !== 'undefined' && content?.fetch ? content.fetch.bind(content) : fetch;
+      read(msg.url).then((r) => (r.ok ? r.text() : '')).then((text) => sendResponse(text.slice(0, 500000)), () => sendResponse(''));
+      return true;
+    }
     if (msg?.type === 'seasonQuality') {
       const result = seasonQuality(msg.height);
       if (result) sendResponse(result);
