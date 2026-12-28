@@ -772,12 +772,21 @@ async function playerLabel(tabId, frameId, kind) {
   try { return String(await api.tabs.sendMessage(tabId, { type: 'playerLabel', subtitle: kind === 'subtitle' }, { frameId }) || '').slice(0, 20); }
   catch { return ''; }
 }
+// A quality written in the address ("/720p/") beats the size read from the player, which may still show the previous file.
+function withUrlHeight(info) {
+  if (info.kind === 'subtitle' || /^audio\//i.test(info.type || '')) return info;
+  let path;
+  try { path = new URL(info.url).pathname; } catch { return info; }
+  const height = Number(path.match(/(?<!\d)(2160|1440|1080|720|480|360|240|144)p(?![a-z0-9])/i)?.[1]) || 0;
+  return !height || height === info.height ? info : { ...info, height, width: 0 };
+}
 async function addMedia(tabId, info) {
   if (tabId < 0 || !/^https?:\/\//i.test(info.url || '')) return;
   if (!(await getSettings()).sniff) return;
   const url = instagramVideoSource(info.url);
   const track = instagramTrack(url);
   if (track) return addInstagramTrack(tabId, info, url, track);
+  info = withUrlHeight(info);
   const key = normalizeKey(url);
   const fresh = { ...info, url, key, name: info.name || guessName(info.url, info.type) };
   const known = (await readMedia(tabId)).find((m) => m.key === key);

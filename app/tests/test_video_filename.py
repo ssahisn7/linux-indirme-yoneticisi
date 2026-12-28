@@ -34,6 +34,19 @@ class VideoFilenameTest(unittest.TestCase):
             self.assertFalse(scratch.exists())
             self.assertEqual(list(Path(folder).iterdir()),[path])
 
+    def test_meaningless_extension_is_replaced_by_the_real_container(self):
+        ts=(b'G'+b'\x00'*187)*3
+        cases=[('a [x.2.1].1',b'\x1a\x45\xdf\xa3\x9f\x42\x82\x84webm','a [x.2.1].webm'),
+               ('a.1',b'\x1a\x45\xdf\xa3\x9f\x42\x82\x88matroska','a.mkv'),
+               ('a.1',b'\x00\x00\x00\x20ftypisom','a.mp4'),('a.php',ts,'a.ts'),
+               ('a.1',b'unknown','a.1'),('a.mp4',b'\x1a\x45\xdf\xa3webm','a.mp4')]
+        with tempfile.TemporaryDirectory() as folder:
+            for name,data,want in cases:
+                with self.subTest(want=want):
+                    path=os.path.join(folder,name)
+                    with open(path,'wb') as f: f.write(data)
+                    self.assertEqual(video.name_with_media_extension(path),want)
+
     def test_failed_job_cleanup_only_removes_its_own_parts(self):
         from pathlib import Path
         from mcdm.store import DownloadStore

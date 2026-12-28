@@ -140,16 +140,18 @@
       const video = el.tagName === 'VIDEO' ? el : el.closest('video');
       const image = /^https?:\/\//i.test(video?.poster || '') ? video.poster : nearbyImage(video) || videoFrame(video) || thumbnail;
       const page = video && instagramVideoPage(video);
+      // The picture size belongs to the file that plays; a <source> of another quality must not get it.
+      const playing = Boolean(video) && (el === video || video.currentSrc === src);
       // Unlinked Reels videos all fall back to the address bar; only the one playing is that reel (the rest are preloaded next ones).
       if (page && (page !== location.href || !video.paused) && !reported.has('page:' + page + '|' + image)) {
         reported.add('page:' + page + '|' + image);
         items.push({ url: page, kind: 'video-page', name: document.title.slice(0, 120), thumbnail: image });
       }
-      const signature = 'media:' + src + '|' + (video?.videoHeight || 0) + '|' + image;
+      const signature = 'media:' + src + '|' + (playing ? video.videoHeight || 0 : 0) + '|' + image;
       if (!src || !/^https?:/i.test(src) || reported.has(signature)) return;
       reported.add(signature);
       items.push({ url: src, type: el.getAttribute('type') || '', name: document.title ? document.title.slice(0, 80) : '', pageUrl: page,
-        width: video?.videoWidth || 0, height: video?.videoHeight || 0, label: playerLabel(false),
+        width: playing ? video.videoWidth || 0 : 0, height: playing ? video.videoHeight || 0 : 0, label: playerLabel(false),
         thumbnail: image });
     })();
     document.querySelectorAll('track').forEach((el) => {

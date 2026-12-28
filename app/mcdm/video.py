@@ -240,6 +240,32 @@ def merged_cookie_file(item_cookies, extra_cookie_file=None):
     return tmp
 
 
+def name_with_media_extension(path):
+    """The file's name, its extension taken from the content when the link gave a meaningless one: yt-dlp reads
+    ".../clip.2.1" as a ".1" file and Windows then does not know what opens it."""
+    from .captypes import _TABLE
+    base = os.path.basename(path)
+    stem, ext = os.path.splitext(base)
+    if ext[1:].lower() in _TABLE["video"] | _TABLE["music"]:
+        return base
+    try:
+        with open(path, "rb") as f:
+            head = f.read(4096)
+    except OSError:
+        return base
+    if head.startswith(b"\x1a\x45\xdf\xa3"):
+        real = ".webm" if b"webm" in head[:128] else ".mkv"
+    elif head[4:8] == b"ftyp":
+        real = ".m4a" if head[8:11] == b"M4A" else ".mov" if head[8:10] == b"qt" else ".mp4"
+    elif head[:1] == b"G" and head[188:189] == b"G" and head[376:377] == b"G":
+        real = ".ts"
+    elif head.startswith(b"FLV\x01"):
+        real = ".flv"
+    else:
+        return base
+    return stem + real
+
+
 def normalise_mp4(path, register_process=None, halted=lambda: False):
     """A TS stream named .mp4 is not a finished MP4; replace it only after validating a stream copy."""
     ffprobe, ffmpeg = locate_ffprobe(), locate_ffmpeg()

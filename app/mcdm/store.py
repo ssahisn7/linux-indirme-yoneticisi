@@ -616,7 +616,7 @@ class DownloadStore(QObject):
             if path:
                 # Downloaded under a per-item name so same-titled videos never share a file; now take the clean name.
                 tag = f" [{id_}]"
-                base = os.path.basename(path)
+                base = vd.name_with_media_extension(path)
                 from .animecix import _OWN   # lazy: animecix imports this module
                 if id_ in _OWN and item.videoOutputName:
                     # an anime-site episode (Migurdex m3u8): "<Dizi> - S01E01.mp4" like the others; yt-dlp's
