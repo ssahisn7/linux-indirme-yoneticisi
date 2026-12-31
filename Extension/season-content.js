@@ -1,7 +1,7 @@
 // Anizium adapter: DOM discovery only; the app owns the persistent queue and user approval.
 (() => {
   'use strict';
-  if (window.top !== window || location.hostname !== 'anizium.co' || !/^\/watch\/\d+\/?$/.test(location.pathname)) return;
+  if (window.top !== window || location.hostname !== 'anizium.co') return;
   const api = typeof browser !== 'undefined' ? browser : chrome;
   const firefox = typeof browser !== 'undefined' && api.runtime.getURL('').startsWith('moz-extension:');
   function send(msg) {
@@ -61,9 +61,11 @@
     button.disabled = false;
   });
   section.append(button,status); root.append(style,section);
+  const watching = () => /^\/watch\/\d+\/?$/.test(location.pathname);
   const sync = () => {
-    if (anime && !host.isConnected) document.documentElement.appendChild(host);
-    else if (!anime && host.isConnected) host.remove();
+    const show = anime && watching();
+    if (show && !host.isConnected) document.documentElement.appendChild(host);
+    else if (!show && host.isConnected) host.remove();
   };
   // Shown only while the app's "Anime özellikleri" setting is on (background.js stores it from /ping)
   let anime = false;
@@ -71,11 +73,12 @@
   api.storage?.onChanged?.addListener(c => { if (c.animeFeatures) { anime = c.animeFeatures.newValue === true; sync(); } });
 
   async function pulse() {
-    if (!anime) return;
+    if (!anime || !watching()) return;
     const r = await send({type:'seasonPulse'});
     if (r?.error) status.textContent = r.error;
     else if (r?.ok) status.textContent = 'Sezon kuyruğu uygulamadan takip ediliyor.';
   }
+  setInterval(sync, 1000);
   setInterval(pulse, 5000);
   pulse();
 })();
