@@ -195,7 +195,7 @@
     const available = [...new Set(buttons.map(b => b.height))];
     const allowed = available.filter(n => !maxHeight || n <= maxHeight);
     if (!allowed.length) {
-      const menu = controls.find(b => /^(kalite|quality)$/i.test((b.textContent || '').trim()))?.closest('.art-setting-item');
+      const menu = controls.find(b => /^(kalite(?: tercihi)?|quality(?: preference)?)$/i.test((b.textContent || '').trim()))?.closest('.art-setting-item');
       if (menu) { menu.click(); return {ok:true, ready:false}; }
       return {ok:false, error:'Video bulundu ancak kalite menüsü okunamadı; düşük kalitede indirme başlatılmadı.'};
     }
@@ -206,6 +206,19 @@
     const ready = button.getAttribute('aria-checked') === 'true' || button.getAttribute('aria-selected') === 'true' || artItem?.classList.contains('art-current') || playingHeight === height;
     if (!ready) (artItem || button).click();
     return {ok:true, height, available, ready};
+  }
+  let seasonVideo = null;
+  function seasonPlay(start) {
+    if (window.top === window || !/\.anizium\.co$/.test(location.hostname)) return;
+    const video = document.querySelector('video');
+    if (start && video?.paused && !video.played.length) {
+      seasonVideo = video;
+      video.muted = true;
+      Promise.resolve(video.play()).catch(() => {});
+    } else if (!start && video && video === seasonVideo) {
+      seasonVideo = null;
+      if (video.muted) { video.pause(); video.muted = false; }
+    }
   }
   // Site grabber: every file link of this frame (or of the selection), answered to the background script.
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -228,6 +241,10 @@
     if (msg?.type === 'seasonQuality') {
       const result = seasonQuality(msg.height);
       if (result) sendResponse(result);
+      return undefined;
+    }
+    if (msg?.type === 'seasonPlay') {
+      seasonPlay(msg.start === true);
       return undefined;
     }
     if (!msg || msg.type !== 'collectLinks') return undefined;

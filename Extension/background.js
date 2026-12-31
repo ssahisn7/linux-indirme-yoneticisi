@@ -170,12 +170,16 @@ async function driveSeason(sourceTab) {
     if (result) quality = result;
     if (qualityTrusted(quality, task.height, task.exactHeight)) break;
   }
-  if (!qualityTrusted(quality, task.height, task.exactHeight)) return {ok:false,error:quality?.error || (quality
+  const play = start => Promise.resolve(api.tabs.sendMessage(tab.id, {type:'seasonPlay', start})).catch(() => {});
+  const trusted = qualityTrusted(quality, task.height, task.exactHeight);
+  if (!trusted) await play(true);
+  if (!trusted) return {ok:false,error:quality?.error || (quality
     ? (task.exactHeight ? `${task.exactHeight}p kalitesi oynatıcıda doğrulanamadı; indirme bekletiliyor.`
       : 'Oynatıcının en yüksek kalitesi doğrulanamadı; indirme bekletiliyor.')
     : 'Oynatıcı çerçevesinden kalite yanıtı alınamadı. Yönetilen bölüm sekmesinde videoyu başlatın; indirme bekletiliyor.')};
   if (!quality.ready) return {ok:true};
   const selected = chooseSeasonMedia(items, {...task, requiredHeight:quality.height}, page.playerLanguage);
+  if (!selected) await play(true);
   if (!selected) return {ok:false, error:'Sezon kuyruğu medya bekliyor. Yönetilen bölüm sekmesinde videoyu oynatıp seçilen altyazıyı etkinleştirin.'};
   const media = {};
   for (const role of ['video','subtitle']) {
@@ -189,7 +193,7 @@ async function driveSeason(sourceTab) {
     body:JSON.stringify({id:task.id, token:task.token, client, pageUrl:pageUrl.href, episodes:page.episodes,
       media, availableHeights:quality.available, selectedHeight:quality.height, playerServer:page.playerServer,
       stage:task.stage, attempt:task.attempt, playerBeta:page.betaActive === true, userAgent:navigator.userAgent})});
-  if (result.ok) startProgress();
+  if (result.ok) { startProgress(); await play(false); }
   return result;
 }
 // ---------- Anizium lookup (TürkAnime fallback; app side: anizium_lookup.py) ----------
